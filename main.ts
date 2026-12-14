@@ -26,6 +26,9 @@ function validateLine(line: string): void {
   if (/ {2,}/.test(line)) {
     throw new Error("entry must use single spaces only");
   }
+  if (line.includes("\t")) {
+    throw new Error("entry must not contain tabs");
+  }
   if (/[\u0000-\u001f\u007f]/.test(line)) {
     throw new Error("entry must not contain control characters");
   }
